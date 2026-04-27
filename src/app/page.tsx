@@ -10,7 +10,7 @@ import InlineImageSplitTextAbout from '@/components/sections/about/InlineImageSp
 import MetricCardOne from '@/components/sections/metrics/MetricCardOne';
 import NavbarStyleCentered from '@/components/navbar/NavbarStyleCentered/NavbarStyleCentered';
 import ProductCardThree from '@/components/sections/product/ProductCardThree';
-import TestimonialCardFifteen from '@/components/sections/testimonial/TestimonialCardFifteen';
+import TestimonialCardSixteen from '@/components/sections/testimonial/TestimonialCardSixteen';
 import { Fish, Star, Users } from "lucide-react";
 
 export default function LandingPage() {
@@ -21,11 +21,11 @@ export default function LandingPage() {
         borderRadius="soft"
         contentWidth="compact"
         sizing="large"
-        background="noiseDiagonalGradient"
-        cardStyle="soft-shadow"
-        primaryButtonStyle="radial-glow"
-        secondaryButtonStyle="solid"
-        headingFontWeight="bold"
+        background="fluid"
+        cardStyle="glass-elevated"
+        primaryButtonStyle="primary-glow"
+        secondaryButtonStyle="glass"
+        headingFontWeight="semibold"
     >
       <ReactLenis root>
   <div id="nav" data-section="nav">
@@ -104,25 +104,35 @@ export default function LandingPage() {
   </div>
 
   <div id="testimonials" data-section="testimonials">
-      <TestimonialCardFifteen
+      <TestimonialCardSixteen
       useInvertedBackground={true}
-      testimonial="The best seafood in Fujairah! The grilled lobster was incredibly fresh and the ambient ocean theme made the night special."
-      rating={5}
-      author="Sarah M."
-      avatars={[
-        {
-          src: "http://img.b2bpic.net/free-photo/vertical-photo-beautiful-lady-sitting-restaurant-smiling-camera_114579-92383.jpg",          alt: "Sarah M."},
-        {
-          src: "http://img.b2bpic.net/free-photo/portrait-barista-boy-cafe_23-2148436241.jpg",          alt: "John D."},
-        {
-          src: "http://img.b2bpic.net/free-photo/american-diner-aesthetics_23-2151854444.jpg",          alt: "Ahmed K."},
-        {
-          src: "http://img.b2bpic.net/free-photo/side-view-people-hanging-out_23-2149436788.jpg",          alt: "Maria L."},
-        {
-          src: "http://img.b2bpic.net/free-photo/laughing-woman-with-dish-menu_23-2147681115.jpg",          alt: "Omar S."},
+      title="What Our Guests Say"
+      description="Discover why diners love our coastal grill experience."
+      kpiItems={[
+        { value: "5.0", label: "Average Rating" },
+        { value: "200+", label: "Total Reviews" },
+        { value: "100%", label: "Fresh Catch" }
       ]}
-      ratingAnimation="slide-up"
-      avatarsAnimation="blur-reveal"
+      testimonials={[
+        {
+          id: "t1", 
+          name: "Sarah M.", 
+          role: "Local Resident", 
+          company: "Dibba", 
+          rating: 5,
+          imageSrc: "http://img.b2bpic.net/free-photo/vertical-photo-beautiful-lady-sitting-restaurant-smiling-camera_114579-92383.jpg"
+        },
+        {
+          id: "t2", 
+          name: "John D.", 
+          role: "Food Critic", 
+          company: "Fujairah", 
+          rating: 5,
+          imageSrc: "http://img.b2bpic.net/free-photo/portrait-barista-boy-cafe_23-2148436241.jpg"
+        }
+      ]}
+      animationType="slide-up"
+      textboxLayout="split"
     />
   </div>
 
@@ -170,7 +180,7 @@ export default function LandingPage() {
       <ContactCTA
       useInvertedBackground={false}
       background={{
-        variant: "plain"}}
+        variant: "radial-gradient"}}
       tag="Reserve Now"
       title="Visit Us in Dibba"
       description="Al Rifa, Fujairah, UAE. Book your table for a fresh grilled experience today."
